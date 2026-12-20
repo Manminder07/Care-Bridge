@@ -90,7 +90,9 @@ export default function BookingForm({ doctorId, onBooked, SlotPickerComponent })
     }
   };
 
-  const slots = slotsRequest.data?.slots || [];
+  // Dev A may return either { data: { slots } } or a bare { slots } payload.
+  const slotsPayload = slotsRequest.data?.data || slotsRequest.data || {};
+  const slots = slotsPayload.slots || slotsPayload.data || [];
   const pickerProps = {
     doctorId,
     date,

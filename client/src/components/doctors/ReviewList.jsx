@@ -19,16 +19,18 @@ export default function ReviewList({ doctorId }) {
   if (loading) return <LoadingSpinner label="Loading reviews..." />;
   if (error) return <ErrorMessage message={error} onRetry={reload} />;
 
-  const reviews = data?.data || [];
+  // useAsync stores the full Axios response under `data`.
+  const payload = data?.data || data || {};
+  const reviews = payload.data || [];
   if (!reviews.length) return <EmptyState title="No reviews yet" description="Be the first to review this doctor." />;
 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-slate-800">Patient reviews</h3>
-        {typeof data?.ratingAverage === 'number' && (
+        {typeof payload.ratingAverage === 'number' && (
           <span className="text-sm text-slate-500">
-            Average {data.ratingAverage.toFixed(1)} / 5 ({data.ratingCount ?? reviews.length})
+            Average {payload.ratingAverage.toFixed(1)} / 5 ({payload.ratingCount ?? reviews.length})
           </span>
         )}
       </div>
@@ -50,7 +52,7 @@ export default function ReviewList({ doctorId }) {
         </article>
       ))}
 
-      <Pagination pagination={data?.pagination} onChange={setPage} />
+      <Pagination pagination={payload.pagination} onChange={setPage} />
     </div>
   );
 }

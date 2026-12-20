@@ -23,8 +23,10 @@ export default function PatientDashboard() {
   if (loading) return <LoadingSpinner label="Loading dashboard..." />;
   if (error) return <ErrorMessage message={error} onRetry={reload} />;
 
-  const upcoming = data?.upcomingAppointments || data?.upcoming || [];
-  const latest = data?.latestPrescription || null;
+  // useAsync stores the full Axios response under `data`.
+  const stats = data?.data || data || {};
+  const upcoming = stats.upcomingAppointments || stats.upcoming || [];
+  const latest = stats.latestPrescription || null;
 
   return (
     <div className="space-y-6">
@@ -34,10 +36,10 @@ export default function PatientDashboard() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Completed appointments" value={data?.completedCount ?? data?.totalCompleted} />
-        <Stat label="Cancelled appointments" value={data?.cancelledCount ?? data?.totalCancelled} />
-        <Stat label="Medical records" value={data?.recordsCount ?? data?.totalRecords} />
-        <Stat label="Prescriptions" value={data?.prescriptionCount} />
+        <Stat label="Completed appointments" value={stats.completedCount ?? stats.totalCompleted} />
+        <Stat label="Cancelled appointments" value={stats.cancelledCount ?? stats.totalCancelled} />
+        <Stat label="Medical records" value={stats.recordsCount ?? stats.totalRecords} />
+        <Stat label="Prescriptions" value={stats.prescriptionCount} />
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5">

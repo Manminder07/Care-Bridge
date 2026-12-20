@@ -23,7 +23,9 @@ export default function DoctorDashboard() {
   if (loading) return <LoadingSpinner label="Loading dashboard..." />;
   if (error) return <ErrorMessage message={error} onRetry={reload} />;
 
-  const today = data?.todayAppointments || data?.today || [];
+  // useAsync stores the full Axios response under `data`.
+  const stats = data?.data || data || {};
+  const today = stats.todayAppointments || stats.today || [];
 
   return (
     <div className="space-y-6">
@@ -41,12 +43,12 @@ export default function DoctorDashboard() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Stat label="Today's appointments" value={data?.todayCount ?? today.length} />
-        <Stat label="Upcoming appointments" value={data?.upcomingCount} />
-        <Stat label="Completed this month" value={data?.completedThisMonth} />
-        <Stat label="Unique patients seen" value={data?.uniquePatients} />
-        <Stat label="Average rating" value={data?.averageRating ?? data?.ratingAverage} />
-        <Stat label="Estimated earnings this month" value={`Rs. ${data?.estimatedEarnings ?? data?.monthlyEarnings ?? 0}`} />
+        <Stat label="Today's appointments" value={stats.todayCount ?? today.length} />
+        <Stat label="Upcoming appointments" value={stats.upcomingCount} />
+        <Stat label="Completed this month" value={stats.completedThisMonth} />
+        <Stat label="Unique patients seen" value={stats.uniquePatients} />
+        <Stat label="Average rating" value={stats.averageRating ?? stats.ratingAverage} />
+        <Stat label="Estimated earnings this month" value={`Rs. ${stats.estimatedEarnings ?? stats.monthlyEarnings ?? 0}`} />
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5">
