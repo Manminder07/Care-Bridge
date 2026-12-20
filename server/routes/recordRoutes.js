@@ -8,10 +8,12 @@ import * as controller from '../controllers/recordController.js';
 
 const router = Router();
 
-router.use(protect, authorize(ROLES.PATIENT));
-router.post('/', uploadRecord, validate(recordValidators.create), controller.create);
-router.get('/my', validate(recordValidators.list), controller.getMy);
+router.use(protect);
+router.post('/', authorize(ROLES.PATIENT), uploadRecord, validate(recordValidators.create), controller.create);
+router.get('/my', authorize(ROLES.PATIENT), validate(recordValidators.list), controller.getMy);
+// A doctor may open a record only when it is attached to one of their appointments;
+// this ownership check lives in recordController.getById.
 router.get('/:id', validate(recordValidators.getById), controller.getById);
-router.delete('/:id', validate(recordValidators.remove), controller.remove);
+router.delete('/:id', authorize(ROLES.PATIENT), validate(recordValidators.remove), controller.remove);
 
 export default router;

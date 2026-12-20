@@ -65,3 +65,9 @@ export const isSameOrAfterDate = (dateStr, now = new Date()) => {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return target >= today;
 };
+
+export const todayISOString = (now = new Date()) =>
+  `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+export const firstOfMonthISOString = (now = new Date()) =>
+  `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
