@@ -7,7 +7,7 @@ import * as controller from '../controllers/specializationController.js';
 
 const router = Router();
 
-router.get('/', validate(specializationValidators.upsert), controller.list);
+router.get('/', controller.list);
 
 router.use(protect, authorize(ROLES.ADMIN));
 router.post('/', validate(specializationValidators.upsert), controller.create);

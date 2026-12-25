@@ -12,7 +12,7 @@ const doctorProfileSchema = new mongoose.Schema(
     city: String,
     bio: String,
     languages: [String],
-    license: { url: String, publicId: String },
+    license: { url: String, publicId: String, resourceType: String },
     verificationStatus: {
       type: String,
       enum: ['Pending', 'Approved', 'Rejected'],
